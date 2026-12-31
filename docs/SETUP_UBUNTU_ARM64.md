@@ -25,17 +25,15 @@ sudo mkdir -p <INSTALL_DIR>
 sudo chown "$USER":"$USER" <INSTALL_DIR>
 cd <INSTALL_DIR>
 git clone git@github.com:apperdroid/tools.git .
-cd OpensourceSolFinder
 cp .env.example .env
 nano .env
 ```
 
 If using HTTPS instead of SSH, use GitHub's recommended credential manager; do not embed a personal access token in the clone URL.
 
-Set a strong `SECRET_KEY`, `POSTGRES_PASSWORD`, provider API keys, model IDs and `CORS_ORIGINS=https://<DOMAIN>`. In Compose, set the same database password in the shell environment (or use a secrets solution):
+Set a strong `SECRET_KEY`, `POSTGRES_PASSWORD`, provider API keys, model IDs, `CORS_ORIGINS=https://<DOMAIN>` and `NEXT_PUBLIC_API_BASE_URL=https://<API_DOMAIN>`. The `.env` file is read by Compose for both service configuration and build arguments:
 
 ```bash
-export POSTGRES_PASSWORD='REPLACE_WITH_LONG_RANDOM_VALUE'
 docker compose up -d --build
 ```
 
